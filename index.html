@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esportes Cassettari | Mais de 65 Anos de Tradição em Artigos Esportivos</title>
+  <meta name="description" content="Loja tradicional de artigos esportivos e fardamentos personalizados em São Bernardo do Campo. Qualidade, conforto e tradição há mais de 65 anos." />
+  
+  <!-- Google Fonts: Inter & Barlow Condensed para títulos esportivos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Barlow Condensed', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              orange: '#F97316',
+              orangeDark: '#EA580C',
+              black: '#111827',
+              dark: '#0A0A0A',
+              light: '#F8FAFC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Animação do Carrossel Contínuo e Lento */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-wrapper {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 55s linear infinite;
+    }
+
+    /* Pausa ao passar o mouse em cima */
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Detalhe sutil de textura esportiva */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(249, 115, 22, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased selection:bg-orange-500 selection:text-white">
+
+  <!-- Barra Superior de Informação Rápida -->
+  <div class="bg-neutral-950 text-white text-xs sm:text-sm py-2 px-4 border-b border-neutral-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-orange-500 text-white">65+ ANOS</span>
+        <span class="text-gray-300">Tradição em São Bernardo do Campo • <strong class="text-white">Nota 4,7 ★ no Google</strong></span>
+      </div>
+      <div class="flex items-center gap-4 text-gray-300">
+        <a href="tel:1141253266" class="hover:text-orange-400 transition flex items-center gap-1">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-orange-500"></i> (11) 4125-3266
+        </a>
+        <span class="hidden md:inline text-neutral-600">|</span>
+        <span class="hidden md:flex items-center gap-1">
+          <i data-lucide="car" class="w-3.5 h-3.5 text-orange-500"></i> Estacionamento no local
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho / Navegação -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white shadow-md shadow-orange-500/20 group-hover:scale-105 transition">
+            <i data-lucide="trophy" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-2xl tracking-tight text-neutral-950 uppercase block leading-none">
+              Esportes <span class="text-orange-500">Cassettari</span>
+            </span>
+            <span class="text-[11px] font-semibold tracking-widest text-gray-500 uppercase">Desde 1960 • SBC</span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-gray-700">
+          <a href="#sobre" class="hover:text-orange-500 transition">Sobre Nós</a>
+          <a href="#servicos" class="hover:text-orange-500 transition">Fardamentos & Produtos</a>
+          <a href="#diferenciais" class="hover:text-orange-500 transition">Diferenciais</a>
+          <a href="#depoimentos" class="hover:text-orange-500 transition">Avaliações</a>
+          <a href="#localizacao" class="hover:text-orange-500 transition">Localização</a>
+        </nav>
+
+        <!-- Botões de Ação Header -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="https://www.instagram.com/cassettari_65_anos/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Esportes Cassettari" class="p-2.5 rounded-xl border border-gray-200 text-neutral-800 hover:border-orange-500 hover:text-orange-500 transition flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="https://wa.me/5511982678124?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Esportes%20Cassettari%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md shadow-orange-500/20 transition transform hover:-translate-y-0.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Orçamento WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Botão Menu Mobile -->
+        <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-gray-700 hover:bg-gray-100 focus:outline-none" aria-label="Abrir Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-6 space-y-3 shadow-lg">
+      <a href="#sobre" class="block py-2 px-3 rounded-lg font-medium text-gray-800 hover:bg-orange-50 hover:text-orange-600">Sobre Nós</a>
+      <a href="#servicos" class="block py-2 px-3 rounded-lg font-medium text-gray-800 hover:bg-orange-50 hover:text-orange-600">Fardamentos & Produtos</a>
+      <a href="#diferenciais" class="block py-2 px-3 rounded-lg font-medium text-gray-800 hover:bg-orange-50 hover:text-orange-600">Diferenciais</a>
+      <a href="#depoimentos" class="block py-2 px-3 rounded-lg font-medium text-gray-800 hover:bg-orange-50 hover:text-orange-600">Avaliações (4,7 ★)</a>
+      <a href="#localizacao" class="block py-2 px-3 rounded-lg font-medium text-gray-800 hover:bg-orange-50 hover:text-orange-600">Localização e Horários</a>
+      <div class="pt-3 flex flex-col gap-2.5 border-t border-gray-100">
+        <a href="https://wa.me/5511982678124" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-orange-500 text-white font-semibold py-3 rounded-xl">
+          <i data-lucide="message-circle" class="w-5 h-5"></i> Falar no WhatsApp
+        </a>
+        <a href="https://www.instagram.com/cassettari_65_anos/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-neutral-950 text-white font-semibold py-3 rounded-xl">
+          <svg class="w-5 h-5 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>Seguir no Instagram</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. SEÇÃO HERO -->
+  <section class="relative bg-neutral-950 text-white overflow-hidden">
+    <!-- Fundo decorativo -->
+    <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-orange-600/15 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Texto Principal Hero -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 text-xs sm:text-sm font-bold tracking-wide uppercase">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <span>Fardamento Esportivo Personalizado & Artigos Esportivos</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[1.02]">
+            Sua Marca. Sua Equipe. <span class="text-orange-500">Sua Identidade.</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Vista sua equipe com orgulho! Há mais de <strong class="text-white">65 anos</strong> equipando atletas, times, eventos e empresas em São Bernardo do Campo com qualidade, tradição e atendimento próximo.
+          </p>
+
+          <!-- Tags de Destaque -->
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 pt-1 text-xs sm:text-sm font-semibold text-gray-200">
+            <span class="bg-neutral-900 border border-neutral-800 px-3.5 py-2 rounded-xl flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-500"></i> Tecido Premium
+            </span>
+            <span class="bg-neutral-900 border border-neutral-800 px-3.5 py-2 rounded-xl flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-500"></i> Respirável e Leve
+            </span>
+            <span class="bg-neutral-900 border border-neutral-800 px-3.5 py-2 rounded-xl flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-500"></i> Estampa Alta Definição
+            </span>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+            <a href="https://wa.me/5511982678124?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Esportes%20Cassettari%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-orange-500 hover:bg-orange-600 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-lg shadow-orange-500/25 transition transform hover:-translate-y-0.5">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Faça Seu Orçamento Agora</span>
+            </a>
+            <a href="https://www.instagram.com/cassettari_65_anos/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-base px-7 py-4 rounded-2xl transition">
+              <svg class="w-5 h-5 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+              <span>Ver Trabalhos no Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Card Visual Hero -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-gradient-to-b from-neutral-900 to-neutral-950 border border-neutral-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] mb-6 bg-neutral-800">
+              <img 
+                src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80" 
+                alt="Uniformes e artigos esportivos de alta performance" 
+                onerror="this.src='https://placehold.co/800x600/171717/F97316?text=Esportes+Cassettari'"
+                class="w-full h-full object-cover opacity-90 hover:scale-105 transition duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-orange-400 font-bold">Personalização Exclusiva</p>
+                  <p class="text-white font-bold text-lg">Cores e Design do Seu Jeito</p>
+                </div>
+                <div class="bg-orange-500 text-white font-display font-extrabold text-xl px-3.5 py-1.5 rounded-xl">
+                  65 ANOS
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-3">
+                <span class="block font-display font-extrabold text-2xl sm:text-3xl text-orange-500">4,7★</span>
+                <span class="text-xs text-gray-400">Avaliação Google</span>
+              </div>
+              <div class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-3">
+                <span class="block font-display font-extrabold text-2xl sm:text-3xl text-white">100%</span>
+                <span class="text-xs text-gray-400">Sob Medida</span>
+              </div>
+              <div class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-3">
+                <span class="block font-display font-extrabold text-2xl sm:text-3xl text-orange-500">SBC</span>
+                <span class="text-xs text-gray-400">Centro • Estac.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SEÇÃO SOBRE -->
+  <section id="sobre" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Imagem / Selo Tradição -->
+        <div class="lg:col-span-5 relative">
+          <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-100 aspect-[4/4] bg-gray-100">
+            <img 
+              src="https://images.unsplash.com/photo-1556817411-31ae72fa3ea0?auto=format&fit=crop&w=900&q=80" 
+              alt="Tradição em artigos esportivos na Esportes Cassettari"
+              onerror="this.src='https://placehold.co/800x800/F8FAFC/111827?text=Tradicao+65+Anos'"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <!-- Card flutuante -->
+          <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 bg-neutral-950 text-white p-6 rounded-2xl shadow-xl border-l-4 border-orange-500 max-w-xs">
+            <p class="font-display font-extrabold text-3xl text-orange-500">Orgulho da Cidade</p>
+            <p class="text-sm text-gray-300 mt-1">Mais de seis décadas atendendo gerações de esportistas em São Bernardo do Campo.</p>
+          </div>
+        </div>
+
+        <!-- Conteúdo Sobre -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 text-orange-600 font-bold text-sm uppercase tracking-wider">
+            <span class="w-8 h-0.5 bg-orange-500"></span>
+            <span>Nossa História</span>
+          </div>
+
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-neutral-950 uppercase leading-tight">
+            Mais de 65 Anos Fazendo Parte do Esporte em <span class="text-orange-500">São Bernardo</span>
+          </h2>
+
+          <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+            A <strong>Esportes Cassettari</strong> é referência histórica na Rua Marechal Deodoro. Construímos nossa trajetória com base na confiança, no sorriso no rosto ao abrir as portas cedo todos os dias e no compromisso de oferecer sempre o melhor para cada cliente.
+          </p>
+
+          <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+            Unimos a tradição de uma loja familiar — onde cada cliente é atendido com atenção e educação — com tecnologia moderna na confecção de <strong>fardamentos esportivos personalizados</strong> e uma curadoria completa de artigos para diversas modalidades.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-orange-50/70 border border-orange-100">
+              <div class="p-2.5 rounded-xl bg-orange-500 text-white shrink-0">
+                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-neutral-950">Atendimento Humano</h3>
+                <p class="text-sm text-gray-600 mt-0.5">Vendedores atenciosos que ajudam você a escolher o item ideal.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-gray-50 border border-gray-200/70">
+              <div class="p-2.5 rounded-xl bg-neutral-950 text-white shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-neutral-950">Qualidade & Preço Justo</h3>
+                <p class="text-sm text-gray-600 mt-0.5">Produtos selecionados com excelente durabilidade e custo-benefício.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SEÇÃO SERVIÇOS E PRODUTOS -->
+  <section id="servicos" class="py-16 sm:py-24 bg-gray-50 border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Cabeçalho da Seção -->
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-orange-100 text-orange-600 text-xs font-bold uppercase tracking-wider">
+          O Que Oferecemos
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-neutral-950 uppercase">
+          Fardamentos Sob Medida & <span class="text-orange-500">Artigos Esportivos</span>
+        </h2>
+        <p class="text-gray-600 text-base sm:text-lg">
+          Personalize do seu jeito com cores e design exclusivos, ou encontre tudo para a prática do seu esporte favorito em nossa loja física.
+        </p>
+      </div>
+
+      <!-- Destaque Principal: Fardamento Esportivo Personalizado -->
+      <div class="bg-neutral-950 text-white rounded-3xl p-6 sm:p-10 lg:p-12 mb-10 shadow-xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-orange-500/15 rounded-full blur-3xl"></div>
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 text-orange-400 font-bold text-xs uppercase tracking-widest">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Carro-Chefe Cassettari
+            </div>
+            <h3 class="font-display font-extrabold text-3xl sm:text-4xl uppercase">
+              Fardamento Esportivo Personalizado
+            </h3>
+            <p class="text-gray-300 text-base leading-relaxed">
+              Ideal para <strong class="text-white">equipes amadoras e profissionais, eventos esportivos, torneios, academias e empresas</strong>. Criamos o uniforme com a identidade visual da sua equipe!
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-2xl">
+                <i data-lucide="layers" class="w-5 h-5 text-orange-500 mb-1.5"></i>
+                <p class="font-bold text-sm text-white">Tecido Premium</p>
+                <p class="text-xs text-gray-400">Toque macio</p>
+              </div>
+              <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-2xl">
+                <i data-lucide="wind" class="w-5 h-5 text-orange-500 mb-1.5"></i>
+                <p class="font-bold text-sm text-white">Respirável e Leve</p>
+                <p class="text-xs text-gray-400">Conforto térmico</p>
+              </div>
+              <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-2xl">
+                <i data-lucide="shield" class="w-5 h-5 text-orange-500 mb-1.5"></i>
+                <p class="font-bold text-sm text-white">Resistente</p>
+                <p class="text-xs text-gray-400">Alta durabilidade</p>
+              </div>
+              <div class="bg-neutral-900 border border-neutral-800 p-3.5 rounded-2xl">
+                <i data-lucide="palette" class="w-5 h-5 text-orange-500 mb-1.5"></i>
+                <p class="font-bold text-sm text-white">Alta Definição</p>
+                <p class="text-xs text-gray-400">Cores vivas</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4">
+            <h4 class="font-display font-bold text-2xl uppercase text-white">Vista sua equipe com orgulho!</h4>
+            <ul class="space-y-2.5 text-sm text-gray-300">
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-orange-500 shrink-0"></i> Personalização completa de escudo, nomes e números</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-orange-500 shrink-0"></i> Conjuntos de camisa, calção e meião</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-orange-500 shrink-0"></i> Camisetas promocionais para corridas e eventos</li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-orange-500 shrink-0"></i> Atendimento rápido para tirar dúvidas de tamanhos</li>
+            </ul>
+            <a href="https://wa.me/5511982678124?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Esportes%20Cassettari%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3.5 px-6 rounded-xl transition shadow-lg shadow-orange-500/20">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Solicitar Orçamento no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid de Categorias da Loja -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:border-orange-200 transition group">
+          <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center mb-4 group-hover:bg-orange-500 group-hover:text-white transition">
+            <i data-lucide="footprints" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-neutral-950 mb-2">Chuteiras & Tênis</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Variedade de modelos para campo, society, futsal, corrida e treino diário com conforto garantido.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:border-orange-200 transition group">
+          <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center mb-4 group-hover:bg-orange-500 group-hover:text-white transition">
+            <i data-lucide="shirt" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-neutral-950 mb-2">Vestuário Esportivo</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Camisetas, shorts, agasalhos, meiões e roupas leves para homens, mulheres e crianças.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:border-orange-200 transition group">
+          <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center mb-4 group-hover:bg-orange-500 group-hover:text-white transition">
+            <i data-lucide="waves" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-neutral-950 mb-2">Natação & Hidro</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Linha completa de maiôs, sungas, toucas, óculos e acessórios para esportes aquáticos.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md hover:border-orange-200 transition group">
+          <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center mb-4 group-hover:bg-orange-500 group-hover:text-white transition">
+            <i data-lucide="dribbble" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-neutral-950 mb-2">Bolas & Acessórios</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Bolas oficiais, redes, apitos, bolsas esportivas e equipamentos para diversas modalidades.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. SEÇÃO DIFERENCIAIS -->
+  <section id="diferenciais" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-orange-500 font-bold text-sm uppercase tracking-wider">Por que escolher a Cassettari?</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-neutral-950 uppercase mt-1">
+            Nossos <span class="text-orange-500">Diferenciais</span>
+          </h2>
+        </div>
+        <p class="text-gray-600 max-w-md text-sm sm:text-base">
+          Comodidade, confiança e décadas de experiência para tornar sua compra prática e segura.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-3xl bg-neutral-950 text-white space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-orange-500 flex items-center justify-center text-white">
+            <i data-lucide="car" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg">Estacionamento no Local</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">Compre com tranquilidade no centro de São Bernardo com estacionamento gratuito para clientes.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-gray-50 border border-gray-200/80 space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-neutral-950 flex items-center justify-center text-orange-500">
+            <i data-lucide="medal" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-neutral-950">65+ Anos de Tradição</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Uma das lojas mais tradicionais da região, reconhecida pela seriedade e paixão pelo esporte.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-gray-50 border border-gray-200/80 space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-neutral-950 flex items-center justify-center text-orange-500">
+            <i data-lucide="credit-card" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-neutral-950">Pagamento Facilitado</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">Aceitamos cartões de crédito e débito com condições acessíveis e preços sempre justos.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-orange-500 text-white space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center text-orange-500">
+            <i data-lucide="smile" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg">Atendimento Nota 4,7</h3>
+          <p class="text-sm text-orange-50 leading-relaxed">Equipe educada, loja organizada e consultoria completa para fardamentos e artigos esportivos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SEÇÃO DEPOIMENTOS (CARROSSEL LENTO, CONTÍNUO E PAUSÁVEL NO HOVER) -->
+  <section id="depoimentos" class="py-16 sm:py-24 bg-neutral-950 text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 text-xs font-bold uppercase tracking-wider mb-3">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-orange-400"></i> Avaliações Reais do Google
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase">
+            Quem Compra na <span class="text-orange-500">Cassettari</span> Recomenda
+          </h2>
+        </div>
+
+        <!-- Resumo Nota Google -->
+        <div class="bg-neutral-900 border border-neutral-800 px-6 py-4 rounded-2xl flex items-center gap-4">
+          <div class="text-left">
+            <div class="flex items-baseline gap-2">
+              <span class="font-display font-extrabold text-4xl text-white">4,7</span>
+              <span class="text-sm text-gray-400">/ 5,0</span>
+            </div>
+            <p class="text-xs text-gray-400">Baseado em 50 avaliações</p>
+          </div>
+          <div class="flex items-center gap-1 text-orange-500">
+            <i data-lucide="star" class="w-5 h-5 fill-orange-500"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-orange-500"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-orange-500"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-orange-500"></i>
+            <i data-lucide="star" class="w-5 h-5 fill-orange-500"></i>
+          </div>
+        </div>
+      </div>
+      <p class="text-xs text-gray-400 mt-3 text-center md:text-left">
+        Passe o mouse sobre os depoimentos para pausar a leitura.
+      </p>
+    </div>
+
+    <!-- Container do Carrossel Contínuo -->
+    <div class="marquee-wrapper py-2" aria-label="Depoimentos de clientes">
+      <div id="reviews-track" class="marquee-track gap-6 px-3">
+        <!-- Os 10 depoimentos serão renderizados e duplicados via JS para loop perfeito -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SEÇÃO LOCALIZAÇÃO, HORÁRIOS E CONTATO -->
+  <section id="localizacao" class="py-16 sm:py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-orange-500 font-bold text-sm uppercase tracking-wider">Venha Nos Visitar</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-neutral-950 uppercase mt-1">
+          Onde Estamos <span class="text-orange-500">Localizados</span>
+        </h2>
+        <p class="text-gray-600 mt-2">No coração de São Bernardo do Campo, com estacionamento no local para sua comodidade.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Card Informações -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 flex flex-col justify-between space-y-6">
+          <div class="space-y-6">
+            <!-- Endereço -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-neutral-950 text-lg">Endereço</h3>
+                <p class="text-gray-600 text-sm sm:text-base mt-1">
+                  R. Mal. Deodoro, 1626 - Centro<br>
+                  São Bernardo do Campo - SP, 09710-200
+                </p>
+                <span class="inline-flex items-center gap-1.5 mt-2 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                  <i data-lucide="car" class="w-3.5 h-3.5"></i> Estacionamento no local
+                </span>
+              </div>
+            </div>
+
+            <!-- Horários -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-6 h-6"></i>
+              </div>
+              <div class="w-full">
+                <h3 class="font-bold text-neutral-950 text-lg">Horário de Funcionamento</h3>
+                <div class="mt-2 space-y-1.5 text-sm">
+                  <div class="flex justify-between text-gray-700 border-b border-gray-100 pb-1">
+                    <span>Segunda a Sábado</span>
+                    <span class="font-semibold text-neutral-950">10:00 – 18:00</span>
+                  </div>
+                  <div class="flex justify-between text-gray-500">
+                    <span>Domingo</span>
+                    <span class="font-medium text-red-500">Fechado</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contatos -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center shrink-0">
+                <i data-lucide="phone-call" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-neutral-950 text-lg">Atendimento & Orçamentos</h3>
+                <p class="text-sm text-gray-600 mt-1">
+                  <strong>WhatsApp:</strong> <a href="https://wa.me/5511982678124" target="_blank" rel="noopener noreferrer" class="text-orange-600 hover:underline font-semibold">(11) 98267-8124</a>
+                </p>
+                <p class="text-sm text-gray-600 mt-0.5">
+                  <strong>Telefone Fixo:</strong> <a href="tel:1141253266" class="text-gray-800 hover:underline font-medium">(11) 4125-3266</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botões Redes e Rotas -->
+          <div class="pt-4 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="https://wa.me/5511982678124?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Esportes%20Cassettari%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-xl text-sm transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> Chamar no WhatsApp
+            </a>
+            <a href="https://www.instagram.com/cassettari_65_anos/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-neutral-950 hover:bg-neutral-800 text-white font-bold py-3 px-4 rounded-xl text-sm transition">
+              <svg class="w-4 h-4 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+              <span>Instagram Oficial</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mapa Google Maps Incorporado -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden shadow-sm border border-gray-200 min-h-[360px] bg-gray-200 relative">
+          <iframe 
+            title="Mapa Esportes Cassettari - R. Mal. Deodoro, 1626 - Centro, São Bernardo do Campo"
+            src="https://www.google.com/maps?q=R.+Mal.+Deodoro,+1626+-+Centro,+S%C3%A3o+Bernardo+do+Campo+-+SP,+09710-200&output=embed" 
+            class="w-full h-full min-h-[380px] border-0" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-neutral-950 text-gray-400 border-t border-neutral-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        <!-- Logo Rodapé -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center text-white">
+            <i data-lucide="trophy" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl text-white uppercase tracking-tight block leading-none">
+              Esportes <span class="text-orange-500">Cassettari</span>
+            </span>
+            <span class="text-xs text-gray-500">Mais de 65 anos de tradição esportiva</span>
+          </div>
+        </div>
+
+        <!-- Links Sociais -->
+        <div class="flex items-center gap-3">
+          <a href="https://www.instagram.com/cassettari_65_anos/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-semibold border border-neutral-800 transition">
+            <svg class="w-4 h-4 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            </svg>
+            <span>@cassettari_65_anos</span>
+          </a>
+          <a href="https://wa.me/5511982678124" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>(11) 98267-8124</span>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+        <p>© <span id="current-year"></span> Esportes Cassettari. Todos os direitos reservados.</p>
+        <p>R. Mal. Deodoro, 1626 - Centro, São Bernardo do Campo - SP</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÕES FLUTUANTES (INSTAGRAM + WHATSAPP) -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <!-- Botão Instagram Flutuante -->
+    <a 
+      href="https://www.instagram.com/cassettari_65_anos/" 
+      target="_blank" 
+      rel="noopener noreferrer"
+      aria-label="Instagram Esportes Cassettari"
+      title="Siga no Instagram"
+      class="h-14 px-5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-sm border-2 border-orange-500 shadow-xl flex items-center justify-center gap-2.5 transition transform hover:scale-105"
+    >
+      <svg class="w-6 h-6 text-orange-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+      </svg>
+      <span>Instagram</span>
+    </a>
+
+    <!-- Botão WhatsApp Flutuante -->
+    <a 
+      href="https://wa.me/5511982678124?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Esportes%20Cassettari%20e%20gostaria%20de%20atendimento." 
+      target="_blank" 
+      rel="noopener noreferrer"
+      aria-label="Conversar no WhatsApp"
+      title="Falar no WhatsApp: (11) 98267-8124"
+      class="h-14 px-5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-xl shadow-emerald-500/30 flex items-center justify-center gap-2.5 transition transform hover:scale-105"
+    >
+      <i data-lucide="message-circle" class="w-6 h-6 shrink-0"></i>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- SCRIPTS DE INTERATIVIDADE E CARROSSEL -->
+  <script>
+    // Inicializar ícones Lucide
+    lucide.createIcons();
+
+    // Atualizar ano atual no rodapé
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Toggle Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Fechar menu mobile ao clicar em qualquer link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Lista exata das 10 avaliações fornecidas
+    const testimonials = [
+      {
+        name: "Nathália Paola",
+        badge: "Local Guide · 121 avaliações",
+        text: "Amei a loja. Ótimo atendimento, preços justos e artigos esportivos de qualidade. Loja muito organizada. Comprei nessa loja e amei."
+      },
+      {
+        name: "Vandy Linhares",
+        badge: "Local Guide · 172 avaliações",
+        text: "Uma das mais tradicionais lojas de esportes da região."
+      },
+      {
+        name: "Adilson Monici",
+        badge: "Local Guide · 112 avaliações",
+        text: "É uma loja antiga que está completando 60 anos. O dono abre a loja todos os dias chegando sempre às 07:00 h da manhã. Uma simpatia. E esta loja: um orgulho para a minha cidade..."
+      },
+      {
+        name: "Rodolfo Jorge",
+        badge: "Cliente Avaliador",
+        text: "Loja ótima, artigos esportivos de boa qualidade, vendedores educados que dão atenção ao cliente, estacionamento gratuito com manobrista só tenho a agradecer."
+      },
+      {
+        name: "Sérgio Horvat",
+        badge: "Local Guide · 85 avaliações",
+        text: "Loja tradicional de São Bernardo do Campo, localizada na rua Marechal Deodoro, onde se encontra uma gama de produtos esportivos, variedades de modelos tênis, chuteiras, meiões, agasalhos, camisetas, etc dentre outros artigos para diversas modalidades esportivas."
+      },
+      {
+        name: "Sergio Xulim",
+        badge: "Local Guide · 14 avaliações",
+        text: "Como sempre, atendimento diferenciado. Loja mais do que tradicional e moderna em nossa cidade."
+      },
+      {
+        name: "Spessotto",
+        badge: "Local Guide · 605 avaliações",
+        text: "Loja tradição em São Bernardo do Campo, antigamente a uns 8/10 anos atrás vendia até brinquedos."
+      },
+      {
+        name: "Adriano Luis Brandão",
+        badge: "Local Guide · 216 avaliações",
+        text: "Boa loja de artigos esportivos. Como camisetas. Shorts. Material para natação e outros esportes. Muito bom atendimento dos vendedores."
+      },
+      {
+        name: "João Rita Martins Costa",
+        badge: "Local Guide · 254 avaliações",
+        text: "Tradicional loja de materiais esportivos mais de 40 anos de serviços prestados à São Bernardo do Campo e região!"
+      },
+      {
+        name: "Vinicius GTS",
+        badge: "Local Guide · 35 avaliações",
+        text: "Atendimento legal, sempre tem as roupas que eu procuro. A loja tem estacionamento."
+      }
+    ];
+
+    // Função para criar cada card de depoimento
+    function createReviewCard(review) {
+      const initials = review.name
+        .split(' ')
+        .slice(0, 2)
+        .map(n => n[0])
+        .join('')
+        .toUpperCase();
+
+      return `
+        <article class="w-[310px] sm:w-[370px] shrink-0 bg-neutral-900 border border-neutral-800 hover:border-orange-500/60 rounded-2xl p-6 flex flex-col justify-between transition duration-300 select-none">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-1 text-orange-500" aria-label="5 de 5 estrelas">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Google</span>
+            </div>
+            <p class="text-gray-200 text-sm leading-relaxed mb-5">“${review.text}”</p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-neutral-800/80">
+            <div class="w-10 h-10 rounded-full bg-orange-500/20 border border-orange-500/40 text-orange-400 font-bold text-xs flex items-center justify-center shrink-0">
+              ${initials}
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-sm">${review.name}</h4>
+              <p class="text-xs text-gray-400">${review.badge}</p>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Duplicar os 10 depoimentos para rolagem infinita contínua sem saltos
+    const track = document.getElementById('reviews-track');
+    const cardsHTML = testimonials.map(createReviewCard).join('');
+    track.innerHTML = cardsHTML + cardsHTML;
+  </script>
+</body>
+</html>
